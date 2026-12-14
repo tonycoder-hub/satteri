@@ -1,5 +1,11 @@
 # satteri-arena
 
+## 0.4.4 — 2026-12-14
+
+### Patch changes
+
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Made computing line and column positions faster, and fixed lines after one that starts with a vertical tab being numbered one too high. — Thanks @Princesseuh!
+
 ## 0.4.3 — 2026-11-06
 
 ### Patch changes

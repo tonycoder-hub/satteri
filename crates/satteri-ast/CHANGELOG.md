@@ -1,5 +1,13 @@
 # satteri-ast
 
+## 0.6.4 — 2026-12-14
+
+### Patch changes
+
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed the footnote back-reference landing outside the paragraph when a footnote ends with a nested footnote definition. — Thanks @Princesseuh!
+- [cd91279](https://github.com/bruits/satteri/commit/cd9127925e765246823df815fb0ba40d4977cfc6) Fixed `<template>` contents being put in `children` instead of `content` in HAST trees, dropped by `hastToHtml`, and counted by `ctx.textContent()`. — Thanks @Princesseuh!
+- Updated dependencies: satteri-arena (Cargo)@0.4.4
+
 ## 0.6.3 — 2026-11-06
 
 ### Patch changes

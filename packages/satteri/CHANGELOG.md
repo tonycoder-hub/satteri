@@ -1,5 +1,31 @@
 # satteri
 
+## 0.12.0 — 2026-12-14
+
+### Minor changes
+
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Made `markdownToHtml` up to 2.4x faster and `markdownToMdast` and `mdxToJs` up to 1.4x faster, and fixed several parsing bugs, including crashes on some wikilink and heading attribute inputs. — Thanks @Princesseuh!
+
+### Patch changes
+
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed `{...}` attributes not applying when `smartPunctuation` or `directive` is enabled, as in `![x](a.png){style="float:left"}`. — Thanks @Princesseuh!
+- [cd91279](https://github.com/bruits/satteri/commit/cd9127925e765246823df815fb0ba40d4977cfc6) Fixed `ctx.setField` on `properties`, `attributes` or `align` discarding other edits made to the same node in the same plugin pass. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Made computing line and column positions faster, and fixed lines after one that starts with a vertical tab being numbered one too high. — Thanks @Princesseuh!
+- [cd91279](https://github.com/bruits/satteri/commit/cd9127925e765246823df815fb0ba40d4977cfc6) Added `ctx.setField(node, "content", root)` to replace a `<template>` element's content in HAST plugins. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed text such as `*_*a` and `**_**a` becoming emphasis: a `*` or `_` next to a `*` run now counts as punctuation. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed `U+0000` characters being kept in the output instead of being replaced with `U+FFFD`. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed `![^1]` staying text instead of becoming `!` and a footnote reference, and `[^a b]` not linking to a `[^a b]:` definition. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed very slow parsing of long URLs full of punctuation and of long words full of underscores. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed footnote reference labels keeping backslash escapes and character references instead of the text they stand for. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed how directive labels and attributes are read: invalid blocks such as `{=}` now stay text, attribute values decode character references, and a text directive's label or attributes can span lines. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed container directives closing on a line such as `::: card`; a closing fence can now only be followed by whitespace, so that line stays content. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed a crash on deeply nested directive labels and very slow parsing of many unclosed directive labels or attributes. — Thanks @Princesseuh!
+- [cd91279](https://github.com/bruits/satteri/commit/cd9127925e765246823df815fb0ba40d4977cfc6) Fixed `<template>` contents being put in `children` instead of `content` in HAST trees, dropped by `hastToHtml`, and counted by `ctx.textContent()`. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed text directives right after an escaped colon (`\::name`) staying text, and the positions of leaf directives with trailing spaces and of container directives left open at the end of the document. — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed links and images that contain a wikilink or an `![[embed]]` losing their text or not forming, with `wikilinks` enabled. — Thanks @Princesseuh!
+- [e059665](https://github.com/bruits/satteri/commit/e0596659cbf3ef96db2ed917bd0b5b2d77c1075d) Added a `breaks` feature that turns line endings inside paragraphs and headings into hard breaks (`<br>`). — Thanks @Princesseuh!
+- [40e9e94](https://github.com/bruits/satteri/commit/40e9e94aa6baf4fe65977f76548ca78b3a5083f2) Fixed a crash on an MDX `import` or `export` line that ends in a backslash. — Thanks @Princesseuh!
+
 ## 0.11.7 — 2026-11-06
 
 ### Patch changes
